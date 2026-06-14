@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <title>404 — страница не найдена | buzmakova.visual</title>
+  <meta name="description" content="Страница не найдена. Вернитесь на главную buzmakova.visual или напишите нам.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">buzmakova.visual</a>
+      <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu">
+        <a href="index.html#about">О себе</a>
+        <a href="index.html#certificates">Сертификаты</a>
+        <a href="index.html#cases">Кейсы</a>
+        <a href="index.html#contact">Связаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-error">
+    <div class="container page-error-inner reveal show">
+      <div class="page-error-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false">
+          <path fill="currentColor" d="M16 26 C10 21 7 17 7 13 C7 9 10 6.5 13 6.5 C14.5 6.5 16 8 16 8 C16 8 17.5 6.5 19 6.5 C22 6.5 25 9 25 13 C25 17 22 21 16 26 Z"/>
+        </svg>
+      </div>
+      <p class="page-error-code">404</p>
+      <h1>Страница не найдена</h1>
+      <p class="page-error-text">
+        Похоже, эта ссылка устарела или страница была перемещена.
+        Вернитесь на главную или напишите — поможем найти нужное.
+      </p>
+      <div class="page-error-actions">
+        <a href="index.html" class="btn btn-primary">На главную</a>
+        <a href="index.html#contact" class="btn btn-outline">Связаться</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> buzmakova.visual. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    const yearNode = document.getElementById("year");
+    const burgerBtn = document.getElementById("burgerBtn");
+    const menu = document.getElementById("menu");
+
+    if (yearNode) yearNode.textContent = new Date().getFullYear();
+
+    if (burgerBtn && menu) {
+      function setMenuOpen(isOpen) {
+        menu.classList.toggle("open", isOpen);
+        burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        burgerBtn.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+        document.body.classList.toggle("menu-open", isOpen);
+      }
+
+      burgerBtn.addEventListener("click", () => setMenuOpen(!menu.classList.contains("open")));
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.classList.contains("open")) setMenuOpen(false);
+      });
+    }
+  </script>
+</body>
+</html>

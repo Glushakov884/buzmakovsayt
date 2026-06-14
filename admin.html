@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="apple-touch-icon" href="favicon.svg">
+
+  <title>Админ-панель | buzmakova.visual</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root {
+
+      --bg: #f7f9fc;
+
+      --accent: #6b8cae;
+
+      --accent-2: #5a7f9e;
+
+      --accent-rgb: 107, 140, 174;
+
+      --text: #2e3a47;
+
+      --line: #d4dee8;
+
+      --card: #fcfdff;
+
+      --card-soft: #f3f7fb;
+
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+
+      margin: 0;
+
+      font-family: "Manrope", Arial, sans-serif;
+
+      background-color: var(--bg);
+
+      color: var(--text);
+
+      line-height: 1.5;
+
+      min-height: 100vh;
+
+    }
+
+    body::before {
+
+      content: "";
+
+      position: fixed;
+
+      inset: -18%;
+
+      z-index: -2;
+
+      background: url("images/site-background.png") center / cover no-repeat;
+
+      animation: admin-bg-drift 22s ease-in-out infinite alternate;
+
+      will-change: transform;
+
+    }
+
+    body::after {
+
+      content: "";
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: -1;
+
+      background: linear-gradient(
+        rgba(247, 249, 252, 0.62),
+        rgba(247, 249, 252, 0.72)
+      );
+
+      pointer-events: none;
+
+    }
+
+    @keyframes admin-bg-drift {
+
+      0% {
+        transform: scale(1.14) translate(5%, 4%);
+      }
+
+      100% {
+        transform: scale(1.2) translate(-6%, -5%);
+      }
+
+    }
+
+    .layout {
+
+      width: min(1280px, 96%);
+
+      margin: 24px auto;
+
+      display: grid;
+
+      grid-template-columns: 280px 1fr;
+
+      gap: 18px;
+
+    }
+
+    .panel {
+
+      border: 1px solid var(--line);
+
+      border-radius: 16px;
+
+      background: rgba(252, 253, 255, 0.92);
+
+      backdrop-filter: blur(8px);
+
+      padding: 18px;
+
+      box-shadow: 0 12px 28px rgba(46, 58, 71, 0.08);
+
+    }
+
+    .panel h1,
+
+    .panel h2 {
+
+      margin: 0 0 10px;
+
+      color: var(--accent);
+
+    }
+
+    .help {
+
+      margin: 0 0 14px;
+
+      font-size: 0.95rem;
+
+      line-height: 1.5;
+
+    }
+
+    .btn {
+
+      border: 1px solid var(--accent);
+
+      border-radius: 10px;
+
+      padding: 9px 13px;
+
+      background: transparent;
+
+      color: var(--accent);
+
+      font: inherit;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      text-decoration: none;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 6px;
+
+    }
+
+    .btn-primary {
+
+      background: var(--accent);
+
+      color: #fff8f1;
+
+    }
+
+    .btn-danger {
+
+      border-color: #4a6280;
+
+      color: #4a6280;
+
+    }
+
+    .btn-small {
+
+      padding: 6px 10px;
+
+      font-size: 0.86rem;
+
+    }
+
+    .sidebar-actions,
+
+    .top-actions,
+
+    .form-actions {
+
+      display: flex;
+
+      gap: 8px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .admin-nav {
+
+      display: grid;
+
+      gap: 8px;
+
+      margin: 14px 0;
+
+    }
+
+    .admin-nav-btn {
+
+      width: 100%;
+
+      text-align: left;
+
+      border: 1px solid var(--line);
+
+      border-radius: 10px;
+
+      padding: 10px 12px;
+
+      background: #fff;
+
+      color: var(--text);
+
+      font: inherit;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+    }
+
+    .admin-nav-btn.active {
+
+      border-color: var(--accent);
+
+      background: rgba(107, 140, 174, 0.08);
+
+      color: var(--accent);
+
+    }
+
+    .case-list {
+
+      margin-top: 14px;
+
+      display: grid;
+
+      gap: 8px;
+
+      max-height: 50vh;
+
+      overflow: auto;
+
+      padding-right: 4px;
+
+    }
+
+    .case-item {
+
+      width: 100%;
+
+      border: 1px solid var(--line);
+
+      border-radius: 10px;
+
+      background: #fff;
+
+      text-align: left;
+
+      padding: 10px;
+
+      cursor: pointer;
+
+      color: var(--text);
+
+      font: inherit;
+
+      font-weight: 600;
+
+    }
+
+    .case-item.active {
+
+      border-color: var(--accent);
+
+      box-shadow: 0 0 0 2px rgba(107, 140, 174, 0.12);
+
+    }
+
+    .panel--main {
+
+      min-width: 0;
+
+    }
+
+    .top-actions {
+
+      margin-bottom: 4px;
+
+    }
+
+    hr {
+
+      border: 0;
+
+      border-top: 1px solid var(--line);
+
+      margin: 16px 0;
+
+    }
+
+    .editor-form {
+
+      display: grid;
+
+      gap: 16px;
+
+      max-width: 720px;
+
+    }
+
+    .editor-form > label,
+
+    .editor-field,
+
+    .subpanel label {
+
+      display: grid;
+
+      gap: 8px;
+
+      font-weight: 600;
+
+      font-size: 0.95rem;
+
+      line-height: 1.4;
+
+    }
+
+    .editor-field {
+
+      gap: 6px;
+
+    }
+
+    .editor-field--inline {
+
+      grid-auto-flow: column;
+
+      justify-content: start;
+
+      align-items: center;
+
+      gap: 8px;
+
+      font-weight: 600;
+
+    }
+
+    .field-hint {
+
+      font-weight: 500;
+
+      font-size: 0.88rem;
+
+      color: rgba(51, 38, 38, 0.72);
+
+    }
+
+    .editor-subtitle {
+
+      margin: 8px 0 0;
+
+      font-size: 1rem;
+
+      color: var(--accent-2);
+
+    }
+
+    .editor-section {
+
+      border: 1px solid var(--line);
+
+      border-radius: 12px;
+
+      padding: 14px;
+
+      background: rgba(252, 253, 255, 0.88);
+
+      display: grid;
+
+      gap: 12px;
+
+      margin-bottom: 14px;
+
+    }
+
+    .item-list {
+
+      display: grid;
+
+      gap: 10px;
+
+    }
+
+    .item-card {
+
+      border: 1px dashed var(--line);
+
+      border-radius: 10px;
+
+      padding: 10px;
+
+      display: grid;
+
+      gap: 10px;
+
+      background: #fcfdff;
+
+    }
+
+    .item-card--compact {
+
+      padding: 8px;
+
+    }
+
+    label input,
+
+    label textarea,
+
+    label select,
+
+    .editor-field input,
+
+    .editor-field textarea,
+
+    .editor-field select {
+
+      width: 100%;
+
+      border: 1px solid var(--line);
+
+      border-radius: 10px;
+
+      padding: 10px 12px;
+
+      font: inherit;
+
+      background: #fff;
+
+      color: var(--text);
+
+      font-weight: 400;
+
+      line-height: 1.45;
+
+    }
+
+    label input:focus,
+
+    label textarea:focus,
+
+    label select:focus,
+
+    .editor-field input:focus,
+
+    .editor-field textarea:focus,
+
+    .editor-field select:focus {
+
+      outline: none;
+
+      border-color: var(--accent);
+
+      box-shadow: 0 0 0 3px rgba(107, 140, 174, 0.15);
+
+    }
+
+    label input[type="file"] {
+
+      padding: 12px;
+
+      border-style: dashed;
+
+      background: #fcfdff;
+
+      cursor: pointer;
+
+    }
+
+    textarea {
+
+      resize: vertical;
+
+      min-height: 96px;
+
+    }
+
+    #caseShortDescription,
+
+    #caseTask,
+
+    #caseDescription {
+
+      min-height: 110px;
+
+    }
+
+    #caseSteps,
+
+    #caseImageUrls {
+
+      min-height: 120px;
+
+    }
+
+    .form-block {
+
+      border: 1px solid var(--line);
+
+      border-radius: 12px;
+
+      padding: 16px;
+
+      background: rgba(252, 253, 255, 0.88);
+
+      display: grid;
+
+      gap: 12px;
+
+    }
+
+    .form-block h2 {
+
+      margin: 0;
+
+      font-size: 1.05rem;
+
+      color: var(--accent);
+
+    }
+
+    .form-actions {
+
+      margin-top: 4px;
+
+      padding-top: 8px;
+
+      border-top: 1px solid var(--line);
+
+    }
+
+    .images-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+
+      gap: 10px;
+
+    }
+
+    .image-card {
+
+      border: 1px solid var(--line);
+
+      border-radius: 10px;
+
+      padding: 8px;
+
+      background: #fff;
+
+      display: grid;
+
+      gap: 8px;
+
+    }
+
+    .image-card img {
+
+      width: 100%;
+
+      height: 90px;
+
+      object-fit: cover;
+
+      border-radius: 8px;
+
+      border: 1px solid var(--line);
+
+    }
+
+    .status {
+
+      min-height: 22px;
+
+      margin: 0;
+
+      font-weight: 700;
+
+    }
+
+    .status.success { color: #2f6a4f; }
+
+    .status.error { color: #8b4a4a; }
+
+    .help code {
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(var(--accent-rgb), 0.1);
+      color: var(--accent-2);
+    }
+
+    .subpanel {
+
+      border: 1px solid var(--line);
+
+      border-radius: 12px;
+
+      padding: 12px;
+
+      background: rgba(252, 253, 255, 0.88);
+
+      margin-bottom: 12px;
+
+    }
+
+    .admin-tab-panel {
+
+      display: grid;
+
+      gap: 12px;
+
+    }
+
+    .admin-tab-panel[hidden] {
+
+      display: none;
+
+    }
+
+    #siteEditor {
+
+      max-height: calc(72vh - 120px);
+
+      overflow: auto;
+
+      padding-right: 6px;
+
+      margin-top: 4px;
+
+    }
+
+    #siteEditor .editor-section:first-child {
+
+      margin-top: 0;
+
+    }
+
+    @media (max-width: 980px) {
+
+      .layout {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .case-list,
+
+      #siteEditor {
+
+        max-height: none;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="layout">
+
+    <aside class="panel">
+
+      <h1>Админ-панель</h1>
+
+      <p class="help">Редактируйте контент сайта и кейсы. При запуске через <code>npm start</code> данные сохраняются в SQLite.</p>
+
+      <nav class="admin-nav" id="adminNav">
+
+        <button type="button" class="admin-nav-btn active" data-tab="site">Контент сайта</button>
+
+        <button type="button" class="admin-nav-btn" data-tab="cases">Кейсы</button>
+
+        <button type="button" class="admin-nav-btn" data-tab="ai">Ассистент</button>
+
+      </nav>
+
+      <div id="caseSidebar" hidden>
+
+        <div class="sidebar-actions">
+
+          <button class="btn btn-primary" id="createCaseBtn" type="button">+ Новый кейс</button>
+          <button class="btn" id="resetCasesBtn" type="button">Сбросить кейсы</button>
+
+        </div>
+
+        <div class="case-list" id="caseList"></div>
+
+      </div>
+
+    </aside>
+
+
+
+    <section class="panel panel--main">
+
+      <div class="top-actions">
+
+        <a class="btn" href="index.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
+
+        <button class="btn" id="logoutBtn" type="button">Выйти</button>
+
+      </div>
+
+      <hr>
+
+
+
+      <div class="admin-tab-panel" id="tabSite">
+
+        <p class="help">Тексты, заголовки, услуги, сертификаты, portfolio и блок «Связаться».</p>
+
+        <div class="form-actions">
+
+          <button class="btn btn-primary" id="saveSiteContentBtn" type="button">Сохранить контент сайта</button>
+
+          <button class="btn btn-danger" id="resetSiteContentBtn" type="button">Сбросить к умолчанию</button>
+
+        </div>
+
+        <p class="status" id="siteEditorStatus"></p>
+
+        <div id="siteEditor"></div>
+
+      </div>
+
+
+
+      <div class="admin-tab-panel" id="tabCases" hidden>
+
+        <p class="help">Выберите кейс слева или создайте новый. Поля идут сверху вниз — заполните и нажмите «Сохранить».</p>
+
+        <form class="editor-form" id="caseForm">
+
+          <label class="editor-field">
+
+            Название кейса
+
+            <input type="text" id="caseTitle" required>
+
+          </label>
+
+          <label class="editor-field">
+
+            Короткое описание (для карточки на главной)
+
+            <textarea id="caseShortDescription" rows="3" required></textarea>
+
+          </label>
+
+          <label class="editor-field">
+
+            Задача
+
+            <textarea id="caseTask" rows="4" required></textarea>
+
+          </label>
+
+          <label class="editor-field">
+
+            Описание
+
+            <textarea id="caseDescription" rows="4" required></textarea>
+
+          </label>
+
+          <label class="editor-field">
+
+            Что сделали (каждый пункт с новой строки)
+
+            <textarea id="caseSteps" rows="5" required></textarea>
+
+          </label>
+
+          <label class="editor-field">
+
+            Ссылки на фото (опционально, каждая с новой строки)
+
+            <textarea id="caseImageUrls" rows="4" placeholder="https://..."></textarea>
+
+          </label>
+
+          <label class="editor-field">
+
+            Загрузить фото с компьютера (опционально)
+
+            <input type="file" id="caseImagesUpload" accept="image/*" multiple>
+
+          </label>
+
+
+
+          <div class="form-block">
+
+            <h2>Фото кейса</h2>
+
+            <div class="images-grid" id="caseImagesGrid"></div>
+
+          </div>
+
+
+
+          <div class="form-actions">
+
+            <button class="btn btn-primary" type="submit">Сохранить кейс</button>
+
+            <button class="btn btn-danger" id="deleteCaseBtn" type="button">Удалить кейс</button>
+
+            <button class="btn" id="resetFormBtn" type="button">Очистить форму</button>
+
+          </div>
+
+          <p class="status" id="adminStatus"></p>
+
+        </form>
+
+      </div>
+
+
+
+      <div class="admin-tab-panel" id="tabAi" hidden>
+
+        <div class="subpanel">
+
+          <h2>Ассистент</h2>
+
+          <p class="help">Настройте настроение и режим работы бота.</p>
+
+          <div class="editor-form">
+
+            <label class="editor-field">
+
+              Настроение
+
+              <select id="aiMoodSelect">
+
+                <option value="friendly">Дружелюбный</option>
+
+                <option value="expert">Экспертный</option>
+
+                <option value="premium">Премиальный</option>
+
+              </select>
+
+            </label>
+
+            <label class="editor-field">
+
+              Режим
+
+              <select id="aiModeSelect">
+
+                <option value="balanced">Сбалансированный</option>
+
+                <option value="sales">Продажи (акцент на заявку)</option>
+
+                <option value="support">Поддержка (мягкий диалог)</option>
+
+              </select>
+
+            </label>
+
+            <div class="form-actions">
+
+              <button class="btn btn-primary" id="saveAiSettingsBtn" type="button">Сохранить настройки бота</button>
+
+            </div>
+
+            <p class="status" id="aiSettingsStatus"></p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <script src="api-store.js"></script>
+  <script src="cases-data.js"></script>
+
+  <script src="site-content-data.js"></script>
+
+  <script src="admin.js"></script>
+
+  <script src="admin-site.js"></script>
+
+</body>
+
+</html>
+
+

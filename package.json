@@ -1,0 +1,17 @@
+{
+  "name": "buzmakova-visual",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт buzmakova.visual с SQLite-хранилищем контента",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,163 @@
+.electric-border {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--electric-border-radius, 16px);
+  --electric-border-color: #40577d;
+  animation: floatCard 5s ease-in-out infinite;
+}
+
+.eb-canvas-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.eb-canvas {
+  display: block;
+  pointer-events: none;
+}
+
+.eb-layers {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.eb-glow-1,
+.eb-glow-2,
+.eb-background-glow {
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.eb-glow-1 {
+  inset: -1px;
+  background: var(--electric-border-color);
+  opacity: 0.35;
+  filter: blur(6px);
+}
+
+.eb-glow-2 {
+  inset: -6px;
+  background: var(--electric-border-color);
+  opacity: 0.2;
+  filter: blur(14px);
+}
+
+.eb-background-glow {
+  inset: 8px;
+  background: var(--electric-border-color);
+  opacity: 0.12;
+  filter: blur(28px);
+}
+
+.eb-content {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.electric-border .hero-card {
+  border: none;
+  box-shadow: none;
+  animation: none;
+}
+
+.electric-border--stat {
+  animation: none;
+  height: 100%;
+}
+
+.electric-border--stat .about-stat {
+  border: none;
+  box-shadow: none;
+}
+
+.electric-border--case {
+  animation: none;
+  height: 100%;
+  overflow: visible;
+}
+
+.electric-border--case .eb-canvas-container {
+  z-index: 3;
+}
+
+.electric-border--case .eb-content {
+  z-index: 2;
+}
+
+.electric-border--case .case {
+  border: none;
+  background: var(--card);
+  box-shadow: 0 12px 24px rgba(61, 35, 20, 0.055);
+}
+
+.electric-border--contact {
+  animation: none;
+  overflow: visible;
+}
+
+.electric-border--contact .eb-canvas-container {
+  z-index: 3;
+}
+
+.electric-border--contact .eb-content {
+  z-index: 2;
+}
+
+.electric-border--contact .contact-benefit,
+.electric-border--contact .contact-offers,
+.electric-border--contact .contact-panel,
+.electric-border--contact .contact-stat {
+  border: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .electric-border {
+    animation: none;
+  }
+
+  .eb-canvas-container,
+  .eb-layers {
+    display: none;
+  }
+
+  .electric-border .hero-card,
+  .electric-border--stat .about-stat,
+  .electric-border--case .case,
+  .electric-border--contact .contact-benefit,
+  .electric-border--contact .contact-offers,
+  .electric-border--contact .contact-panel,
+  .electric-border--contact .contact-stat {
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 30px rgba(61, 35, 20, 0.08);
+  }
+}
+
+@media (max-width: 720px) {
+  .electric-border {
+    animation: none;
+  }
+
+  .electric-border--case .case:hover,
+  .contact-benefit:hover,
+  .electric-border--contact:hover .contact-benefit {
+    transform: none;
+  }
+}
